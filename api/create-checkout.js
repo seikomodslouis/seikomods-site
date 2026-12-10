@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
     line_items.push({
       price_data: {
         currency: 'eur',
-        product_data: { name: 'Livraison (15 à 25 jours)' },
+        product_data: { name: 'Livraison (20 à 30 jours)' },
         unit_amount: 499, // 4,99€
       },
       quantity: 1,
