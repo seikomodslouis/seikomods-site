@@ -86,9 +86,9 @@
 
 <style>
 .avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
-.avis-card{margin:0;padding:0;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);cursor:zoom-in;display:block;width:100%;aspect-ratio:4/5;transition:transform var(--transition),box-shadow var(--transition)}
+.avis-card{margin:0;padding:0;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);cursor:zoom-in;display:block;width:100%;aspect-ratio:3/5;background:#fff;transition:transform var(--transition),box-shadow var(--transition)}
 .avis-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.avis-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.avis-card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .avis-empty{text-align:center;padding:48px 0;color:var(--muted-light)}
 .avis-empty p{margin-bottom:20px}
 .avis-cta{text-align:center;margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
@@ -102,7 +102,7 @@
 .avis-lb-prev{left:20px;top:50%;transform:translateY(-50%)}
 .avis-lb-next{right:20px;top:50%;transform:translateY(-50%)}
 @media(max-width:900px){.avis-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media(max-width:600px){.avis-grid{gap:12px}.avis-lb-prev,.avis-lb-next{top:auto;bottom:20px;transform:none}}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;gap:16px;max-width:400px;margin:0 auto}.avis-lb-prev,.avis-lb-next{top:auto;bottom:20px;transform:none}}
 </style>
 
 <footer>
