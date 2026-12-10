@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Avis clients SeikoMods : découvrez les retours de clients sur leurs Seiko mods custom assemblées à la main en France.">
+  <title>Avis clients — Seiko Mods Custom | SeikoMods</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Avis clients — SeikoMods">
+  <meta property="og:description" content="Les retours de clients SeikoMods sur leurs montres custom.">
+  <meta property="og:url" content="https://seikomods-louis.fr/avis.html">
+  <meta property="og:image" content="https://seikomods-louis.fr/images/creation-1.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SeikoMods">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://seikomods-louis.fr/avis.html">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-banner">Livraison — 15 à 25 jours · 4,99 €</div>
+
+
+<nav class="nav scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Seiko<span>Mods</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="collection.html">Collection</a></li>
+      <li><a href="configurateur.html">Configurateur</a></li>
+      <li><a href="infos.html">Infos</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="avis.html" class="active">Avis clients</a></li>
+    </ul>
+    <a href="configurateur.html" class="btn btn-gold nav-cta-btn"> Créer la mienne</a>
+    <a href="panier.html" class="btn btn-gold nav-cta-btn" id="cartBtn" aria-label="Panier" style="position:relative"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Panier<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html">Accueil</a>
+  <a href="collection.html">Collection</a>
+  <a href="configurateur.html">Configurateur</a>
+  <a href="infos.html">Infos</a>
+  <a href="a-propos.html">À propos</a>
+  <a href="contact.html">Contact</a>
+  <a href="avis.html">Avis clients</a>
+  <a href="configurateur.html" class="btn btn-gold" style="margin-top:12px">✦ Créer la mienne</a>
+  <a href="panier.html" id="cartBtnMobile" style="position:relative">Panier<span class="cart-badge" id="cartBadgeMobile" style="display:none">0</span></a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Avis clients</h1>
+    <p>Les retours de clients qui portent aujourd'hui leur SeikoMods. Cliquez sur un avis pour l'agrandir.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="avis-grid" id="avisGrid" aria-live="polite"></div>
+    <div class="avis-empty" id="avisEmpty" style="display:none">
+      <p>Les avis clients arrivent bientôt.</p>
+      <a href="https://www.instagram.com/louis.watchmods/" class="btn btn-gold" target="_blank" rel="noopener">Voir les retours sur Instagram</a>
+    </div>
+    <div class="avis-cta">
+      <p>Vous aussi, vous avez une SeikoMods ? Envoyez-moi votre avis et une photo au poignet.</p>
+      <a href="contact.html" class="btn btn-gold">Laisser un avis</a>
+    </div>
+  </div>
+</section>
+
+<div class="avis-lightbox" id="avisLightbox" role="dialog" aria-modal="true" aria-label="Avis agrandi">
+  <button class="avis-lb-btn avis-lb-close" id="lbClose" aria-label="Fermer">&times;</button>
+  <button class="avis-lb-btn avis-lb-prev" id="lbPrev" aria-label="Avis précédent">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="avis-lb-btn avis-lb-next" id="lbNext" aria-label="Avis suivant">&#8250;</button>
+</div>
+
+<style>
+.avis-grid{columns:3 280px;column-gap:20px}
+.avis-card{break-inside:avoid;margin:0 0 20px;padding:0;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);cursor:zoom-in;display:block;width:100%;transition:transform var(--transition),box-shadow var(--transition)}
+.avis-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.avis-card img{display:block;width:100%;height:auto}
+.avis-empty{text-align:center;padding:48px 0;color:var(--muted-light)}
+.avis-empty p{margin-bottom:20px}
+.avis-cta{text-align:center;margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+.avis-cta p{margin:0 auto 20px;max-width:480px}
+.avis-lightbox{position:fixed;inset:0;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;z-index:2000;padding:24px}
+.avis-lightbox.open{display:flex}
+.avis-lightbox img{max-width:100%;max-height:88vh;border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.avis-lb-btn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}
+.avis-lb-btn:hover{background:rgba(255,255,255,.25)}
+.avis-lb-close{top:20px;right:20px}
+.avis-lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.avis-lb-next{right:20px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.avis-grid{columns:2 150px;column-gap:12px}.avis-card{margin-bottom:12px}.avis-lb-prev,.avis-lb-next{top:auto;bottom:20px;transform:none}}
+</style>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Seiko<span>Mods</span></div>
+        <p>Seiko mods custom assemblés à la main en France. Chaque montre est unique, configurée selon vos désirs par un artisan horloger basé à Grasse.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/louis.watchmods/" class="footer-social" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@louis.watchmods" class="footer-social" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="configurateur.html">Configurateur</a></li>
+          <li><a href="infos.html">Infos</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="avis.html">Avis clients</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Informations</h5>
+        <ul>
+          <li><a href="contact.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Livraison & retours</a></li>
+          <li><a href="contact.html">Garantie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="cgv.html">CGV</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SeikoMods. Tous droits réservés.</span>
+      <span>Fait avec ️ en France</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav
+  document.getElementById('navbar').classList.add('scrolled');
+  const toggle = document.getElementById('navToggle');
+  const mobile = document.getElementById('navMobile');
+  toggle.addEventListener('click', () => { toggle.classList.toggle('open'); mobile.classList.toggle('open'); });
+  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { toggle.classList.remove('open'); mobile.classList.remove('open'); }));
+
+  // Avis clients : charge automatiquement images/avis/avis-1, avis-2, avis-3...
+  // (formats .jpg, .jpeg, .png ou .webp) et s'arrête au premier numéro manquant.
+  const AVIS_DIR = 'images/avis/';
+  const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+  const MAX_AVIS = 200;
+  const grid = document.getElementById('avisGrid');
+  const urls = [];
+
+  function tryLoad(n, e) {
+    return new Promise(resolve => {
+      if (e >= EXTS.length) return resolve(null);
+      const img = new Image();
+      const src = AVIS_DIR + 'avis-' + n + '.' + EXTS[e];
+      img.onload = () => resolve(src);
+      img.onerror = () => tryLoad(n, e + 1).then(resolve);
+      img.src = src;
+    });
+  }
+
+  function addCard(src, i) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'avis-card';
+    btn.setAttribute('aria-label', 'Agrandir l\'avis client ' + (i + 1));
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Avis client SeikoMods ' + (i + 1);
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => openLb(i));
+    grid.appendChild(btn);
+  }
+
+  (async () => {
+    for (let n = 1; n <= MAX_AVIS; n++) {
+      const src = await tryLoad(n, 0);
+      if (!src) break;
+      urls.push(src);
+      addCard(src, urls.length - 1);
+    }
+    if (!urls.length) document.getElementById('avisEmpty').style.display = 'block';
+  })();
+
+  // Lightbox
+  const lb = document.getElementById('avisLightbox');
+  const lbImg = document.getElementById('lbImg');
+  let cur = 0;
+  function show(i) { cur = (i + urls.length) % urls.length; lbImg.src = urls[cur]; lbImg.alt = 'Avis client SeikoMods ' + (cur + 1); }
+  function openLb(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>
+  <script src="cart.js"></script>
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script>
+  const btt = document.getElementById("backToTop");
+  if (btt) {
+    window.addEventListener("scroll", () => btt.classList.toggle("visible", window.scrollY > 400));
+    btt.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+  }
+</script>
+</body>
+</html>
