@@ -90,7 +90,7 @@ p{color:var(--muted-light);line-height:1.75}
 .nav{position:fixed;top:36px;left:0;right:0;z-index:1000;padding:20px 0;transition:all var(--transition)}
 .nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 0}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;letter-spacing:.5px;color:var(--black);flex-shrink:0;margin-right:8px}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;letter-spacing:.5px;color:var(--black);flex-shrink:0;margin-right:32px}
 .nav-logo span{color:var(--black);font-style:italic}
 .nav-links{display:flex;align-items:center;gap:18px}
 .nav-links a{white-space:nowrap;font-size:.72rem;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);position:relative;transition:color var(--transition)}
@@ -708,3 +708,12 @@ button,a,.option-card,.filter-btn,.subfilter-btn,.bracelet-btn,.faq-q{touch-acti
 /* nav nowrap */
 .nav-cta-btn{white-space:nowrap}
 @media(max-width:1200px){.nav-links{gap:14px}.nav-links a{letter-spacing:1px;font-size:.68rem}}
+/* nav align */
+.nav-links{flex:1;justify-content:center;gap:16px;min-width:0}
+.nav-cta-btn{padding:0 20px;letter-spacing:1.2px}
+.nav-cta-btn + .nav-cta-btn{margin-left:8px}
+.nav-links a{display:inline-block;line-height:1}
+.nav-cta-btn{align-items:center;justify-content:center;gap:8px;height:44px;line-height:1}
+@media(max-width:1200px){.nav-logo{margin-right:20px}}
+@media(max-width:1200px){.nav-links{gap:12px}.nav-cta-btn{padding:0 14px}}
+@media(max-width:768px){.page-hero{padding-top:130px}}
