@@ -3,8 +3,6 @@
    Style : Maison de mode, minimaliste, épuré
    ============================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
-
 :root {
   --bg:          #ffffff;
   --bg-card:     #f9f9f7;
@@ -88,7 +86,7 @@ p{color:var(--muted-light);line-height:1.75}
 /* ── Navbar ─────────────────────────────────── */
 .top-banner{position:fixed;top:0;left:0;right:0;z-index:1001;background:var(--black);color:#fff;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px}
 .nav{position:fixed;top:36px;left:0;right:0;z-index:1000;padding:20px 0;transition:all var(--transition)}
-.nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 0}
+.nav.scrolled{background:#fff;border-bottom:1px solid var(--border);padding:14px 0}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
 .nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;letter-spacing:.5px;color:var(--black);flex-shrink:0;margin-right:32px}
 .nav-logo span{color:var(--black);font-style:italic}
