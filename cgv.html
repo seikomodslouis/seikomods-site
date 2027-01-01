@@ -223,10 +223,6 @@
   }));
   });
 
-  const cart = JSON.parse(localStorage.getItem('seikomods_cart') || '[]');
-  const badge = document.getElementById('cartBadge');
-  badge.textContent = cart.length;
-  badge.style.display = cart.length > 0 ? 'flex' : 'none';
 </script>
 
 <script src="cart.js"></script>
