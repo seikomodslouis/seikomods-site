@@ -1101,6 +1101,13 @@
   document.querySelectorAll('.option-card').forEach(card => {
     card.addEventListener('click', () => {
       const step = card.dataset.step;
+      // Changement de modèle : on efface le bracelet et les aiguilles de l'ancien modèle
+      // (finition, cadran et taille sont déjà réinitialisés plus bas)
+      if (step === 'model') {
+        state.strap = { value: '', label: '—', price: 0 };
+        state.hands = { value: '', label: '—', price: 0 };
+        document.querySelectorAll('[data-step="hands"]').forEach(c => c.classList.remove('selected'));
+      }
       // Toggle : re-clic sur la carte déjà sélectionnée → désélection
       if (card.classList.contains('selected')) {
         card.classList.remove('selected');
