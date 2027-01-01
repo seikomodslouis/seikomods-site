@@ -55,8 +55,10 @@ module.exports = async (req, res) => {
             product_data: {
               name: item.name,
               description: [
+                item.opts?.taille && !item.name.includes(item.opts.taille) ? `Taille: ${item.opts.taille}` : '',
                 item.opts?.finition  ? `Finition: ${item.opts.finition}`   : '',
                 item.opts?.bracelet  ? `Bracelet: ${item.opts.bracelet}`   : '',
+                item.opts?.typeCadran ? `Type de cadran: ${item.opts.typeCadran}` : '',
                 item.opts?.cadran    ? `Cadran: ${item.opts.cadran}`       : '',
                 item.opts?.aiguilles ? `Aiguilles: ${item.opts.aiguilles}` : '',
               ].filter(Boolean).join(' · ') || undefined,

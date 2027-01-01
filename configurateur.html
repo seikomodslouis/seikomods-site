@@ -1194,8 +1194,10 @@
       state.model.label,
       getTotal(),
       {
+        taille:    state.model.value === 'seikojust-39' ? state.size.label : null,
         finition:  state.finish.value  !== '' ? state.finish.label  : null,
         bracelet:  state.strap.value   !== '' ? state.strap.label   : null,
+        typeCadran: MODEL_DIALTYPES[state.model.value] ? state.dialtype.label : null,
         cadran:    state.dial.value    !== '' ? state.dial.label     : null,
         aiguilles: state.hands.value   !== '' ? state.hands.label   : null,
       },

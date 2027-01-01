@@ -240,8 +240,10 @@
         <div class="panier-item-info">
           <div class="panier-item-name">${item.name}</div>
           <div class="panier-item-opts">
+            ${item.opts.taille && !item.name.includes(item.opts.taille) ? `<span>Taille : ${item.opts.taille}</span>` : ''}
             ${item.opts.finition  ? `<span>Finition : ${item.opts.finition}</span>`   : ''}
             ${item.opts.bracelet  ? `<span>Bracelet : ${item.opts.bracelet}</span>`   : ''}
+            ${item.opts.typeCadran ? `<span>Type de cadran : ${item.opts.typeCadran}</span>` : ''}
             ${item.opts.cadran    ? `<span>Cadran : ${item.opts.cadran}</span>`       : ''}
             ${item.opts.aiguilles ? `<span>Aiguilles : ${item.opts.aiguilles}</span>` : ''}
           </div>

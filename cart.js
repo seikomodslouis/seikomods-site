@@ -91,8 +91,10 @@ function renderCart() {
       <div class="cart-item-info">
         <h4>${item.name}</h4>
         <div class="cart-item-opts">
+          ${item.opts.taille && !item.name.includes(item.opts.taille) ? `Taille: ${item.opts.taille}<br>` : ''}
           ${item.opts.finition  ? `Finition: ${item.opts.finition}<br>`  : ''}
           ${item.opts.bracelet  ? `Bracelet: ${item.opts.bracelet}<br>` : ''}
+          ${item.opts.typeCadran ? `Type de cadran: ${item.opts.typeCadran}<br>` : ''}
           ${item.opts.cadran    ? `Cadran: ${item.opts.cadran}<br>`    : ''}
           ${item.opts.aiguilles ? `Aiguilles: ${item.opts.aiguilles}`  : ''}
         </div>
