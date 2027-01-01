@@ -149,6 +149,7 @@
         formData.append('from_name', 'SeikoMods Checkout');
         formData.append('email', data.email);
         formData.append('Commande', data.commande);
+        if (data.photos) formData.append('Photos', data.photos);
         formData.append('Client', data.name);
         formData.append('Email client', data.email);
         formData.append('Téléphone', data.phone || '—');

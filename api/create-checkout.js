@@ -1,6 +1,24 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { lookupCollectionPrice, getConfiguratorPrice } = require('./_catalog');
 
+// ── Photos de la montre : uniquement des images du site (chemin vérifié) ──
+const SITE_URL = 'https://seikomods-louis.fr/';
+function getPhotos(imgs) {
+  const photos = {};
+  const sources = {
+    'Photo':           imgs?.collection,
+    'Photo boîtier':   imgs?.case,
+    'Photo cadran':    imgs?.dial,
+    'Photo aiguilles': imgs?.hands,
+  };
+  for (const [label, path] of Object.entries(sources)) {
+    if (typeof path === 'string' && /^images\/[\w-]+\.(jpe?g|png|webp)$/i.test(path)) {
+      photos[label] = SITE_URL + path;
+    }
+  }
+  return photos;
+}
+
 module.exports = async (req, res) => {
   // CORS
   const origin = req.headers.origin;
@@ -49,6 +67,9 @@ module.exports = async (req, res) => {
           throw err;
         }
 
+        const photos = getPhotos(item.imgs);
+        const photoUrls = Object.values(photos);
+
         return {
           price_data: {
             currency: 'eur',
@@ -62,6 +83,8 @@ module.exports = async (req, res) => {
                 item.opts?.cadran    ? `Cadran: ${item.opts.cadran}`       : '',
                 item.opts?.aiguilles ? `Aiguilles: ${item.opts.aiguilles}` : '',
               ].filter(Boolean).join(' · ') || undefined,
+              // Affichées sur la page de paiement, puis relues pour le mail de commande
+              ...(photoUrls.length ? { images: photoUrls, metadata: photos } : {}),
             },
             unit_amount: Math.round(authoritativePrice * 100), // centimes
           },

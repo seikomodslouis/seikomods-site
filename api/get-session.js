@@ -32,6 +32,12 @@ module.exports = async (req, res) => {
       address: session.shipping_details?.address || session.customer_details?.address || {},
       items: session.line_items?.data?.map(i => i.description || i.price?.product?.name || i.description) || [],
       total: (session.amount_total / 100).toFixed(2) + ' €',
+      photos: session.line_items?.data?.map(i => {
+        const liens = Object.entries(i.price?.product?.metadata || {})
+          .filter(([label]) => label.startsWith('Photo'))
+          .map(([label, url]) => `${label} : ${url}`);
+        return liens.length ? [i.description, ...liens].join('\n') : '';
+      }).filter(Boolean).join('\n\n') || '',
       commande: session.line_items?.data?.map(i => {
         const desc = i.price?.product?.description || i.description || '';
         return i.description ? `${i.description}${desc ? ' ('+desc+')' : ''}` : (desc || 'SeikoMod custom');
