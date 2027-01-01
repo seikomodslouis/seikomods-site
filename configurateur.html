@@ -507,7 +507,7 @@
     { value: 'naut-brown',     label: 'Brun',               price: 0, img: 'images/dial-nautilus-brown.jpg' },
     { value: 'naut-navy',      label: 'Bleu Nuit',          price: 0, img: 'images/dial-nautilus-navy.jpg' },
     { value: 'naut-grey',      label: 'Gris',               price: 0, img: 'images/dial-nautilus-grey.jpg' },
-    { value: 'naut-tiffany',   label: 'Tiffany',            price: 0, img: 'images/dial-nautilus-tiffany.jpg' },
+    { value: 'naut-tiffany',   label: 'Turquoise',            price: 0, img: 'images/dial-nautilus-tiffany.jpg' },
     { value: 'naut-yellow',    label: 'Jaune',              price: 0, img: 'images/dial-nautilus-yellow.jpg' },
     { value: 'naut-white',     label: 'Blanc',              price: 0, img: 'images/dial-nautilus-white.jpg' },
     { value: 'naut-red',       label: 'Rouge',              price: 0, img: 'images/dial-nautilus-red.jpg' },
@@ -1032,8 +1032,8 @@
       state.strap = { value: 'sautilus-integrated', label: 'Intégré', price: 0, img: '' };
     }
     const isSeikoJust  = state.model.value === 'seikojust-39';
-    const isRoyalOak  = state.model.value === 'seikooak';
-    const isROClassic = isRoyalOak && state.strap.value === 'seikooak-classic';
+    const isSeikoOak  = state.model.value === 'seikooak';
+    const isROClassic = isSeikoOak && state.strap.value === 'seikooak-classic';
     const isGmt       = state.model.value === 'gmt';
     const showHands   = isSeikoJust || isROClassic || isSautilus || isGmt;
     const sizeSelected    = state.size && state.size.value !== '';

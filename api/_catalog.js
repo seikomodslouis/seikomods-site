@@ -108,13 +108,13 @@ const COLLECTION_CATALOG = {
   'Seikona Or Rose Noir Rainbow': 209,
   'Seikona Acier Or Blanc': 209,
   'Sautilus Acier': 219,
-  'Sautilus Acier Tiffany': 219,
+  'Sautilus Acier Turquoise': 219,
   'Sautilus Acier Blanc': 219,
   'Sautilus Acier Bleu': 219,
   'Sautilus Or Rose Brun': 219,
   'Sautilus Acier Vert': 219,
   'Sautilus Chronograph Acier Noir': 209,
-  'Sautilus Chronograph Acier Tiffany': 209,
+  'Sautilus Chronograph Acier Turquoise': 209,
   'Sautilus Chronograph Acier Blanc': 209,
   'Sautilus Chronograph Acier Vert': 209,
   'Sautilus Chronograph Acier Bleu': 209,
@@ -130,15 +130,21 @@ const COLLECTION_CATALOG = {
   'SeikoSantos 33mm · Vert Date': 219,
   'SeikoSantos 33mm · Gris': 219,
   'SeikoSantos 33mm · Gris Date': 219,
-  'SeikoSantos 33mm · Tiffany': 219,
-  'SeikoSantos 33mm · Tiffany Date': 219,
+  'SeikoSantos 33mm · Turquoise': 219,
+  'SeikoSantos 33mm · Turquoise Date': 219,
   'SeikoSantos 33mm · Bleu Nuit': 219,
   'SeikoSantos 33mm · Bleu Nuit Date': 219,
 };
 
+// Paniers remplis avant le changement de nom : l'ancien nom reste accepté
+function currentName(name) {
+  return name.replace('Tiffany', 'Turquoise');
+}
+
 // Les montres "SeikoJust" de la collection ont un nom suffixé par la taille
 // (ex: "SeikoJust Acier Jubilee 36mm") mais la taille n'affecte pas le prix.
 function lookupCollectionPrice(name) {
+  name = currentName(name);
   if (COLLECTION_CATALOG[name] !== undefined) return COLLECTION_CATALOG[name];
   const stripped = name.replace(/\s+(36mm|39mm)$/, '');
   if (COLLECTION_CATALOG[stripped] !== undefined) return COLLECTION_CATALOG[stripped];
@@ -257,12 +263,12 @@ const COLLECTION_REFS = {
   'Sautilus Chronograph Acier Bleu': 'SA-02',
   'Sautilus Chronograph Acier Gris': 'SA-03',
   'Sautilus Chronograph Acier Noir': 'SA-04',
-  'Sautilus Chronograph Acier Tiffany': 'SA-05',
+  'Sautilus Chronograph Acier Turquoise': 'SA-05',
   'Sautilus Chronograph Acier Vert': 'SA-06',
   'Sautilus Acier': 'SA-07',
   'Sautilus Acier Blanc': 'SA-08',
   'Sautilus Acier Bleu': 'SA-09',
-  'Sautilus Acier Tiffany': 'SA-10',
+  'Sautilus Acier Turquoise': 'SA-10',
   'Sautilus Acier Vert': 'SA-11',
   'Sautilus Or Rose Brun': 'SA-12',
   'SeikoSantos 33mm · Blanc': 'SS-01',
@@ -275,8 +281,8 @@ const COLLECTION_REFS = {
   'SeikoSantos 33mm · Gris Date': 'SS-08',
   'SeikoSantos 33mm · Noir': 'SS-09',
   'SeikoSantos 33mm · Noir Date': 'SS-10',
-  'SeikoSantos 33mm · Tiffany': 'SS-11',
-  'SeikoSantos 33mm · Tiffany Date': 'SS-12',
+  'SeikoSantos 33mm · Turquoise': 'SS-11',
+  'SeikoSantos 33mm · Turquoise Date': 'SS-12',
   'SeikoSantos 33mm · Vert': 'SS-13',
   'SeikoSantos 33mm · Vert Date': 'SS-14',
   'SeikoSantos · Fuck 9-5': 'SS-15',
@@ -284,6 +290,7 @@ const COLLECTION_REFS = {
 
 // Numéro d'un modèle ; pour les SeikoJust, la taille est ajoutée (ex: SJ-01-36)
 function getCollectionRef(name) {
+  name = currentName(name);
   if (COLLECTION_REFS[name] !== undefined) return COLLECTION_REFS[name];
   const m = name.match(/^(.*?)\s+(36|39)mm$/);
   if (m && COLLECTION_REFS[m[1]] !== undefined) return `${COLLECTION_REFS[m[1]]}-${m[2]}`;
