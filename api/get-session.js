@@ -32,6 +32,10 @@ module.exports = async (req, res) => {
       address: session.shipping_details?.address || session.customer_details?.address || {},
       items: session.line_items?.data?.map(i => i.description || i.price?.product?.name || i.description) || [],
       total: (session.amount_total / 100).toFixed(2) + ' €',
+      numeros: session.line_items?.data?.map(i => {
+        const ref = i.price?.product?.metadata?.Numero;
+        return ref ? `N° ${ref} : ${i.description}` : '';
+      }).filter(Boolean).join('\n') || '',
       photos: session.line_items?.data?.map(i => {
         const liens = Object.entries(i.price?.product?.metadata || {})
           .filter(([label]) => label.startsWith('Photo'))

@@ -1,5 +1,5 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-const { lookupCollectionPrice, getConfiguratorPrice } = require('./_catalog');
+const { lookupCollectionPrice, getCollectionRef, getConfiguratorPrice } = require('./_catalog');
 
 // ── Photos de la montre : uniquement des images du site (chemin vérifié) ──
 const SITE_URL = 'https://seikomods-louis.fr/';
@@ -53,8 +53,9 @@ module.exports = async (req, res) => {
     // ── Prix : jamais celui envoyé par le client, toujours recalculé côté serveur ──
     // (le client pourrait envoyer un prix falsifié via les outils de dev du navigateur)
     let line_items;
+    const numeros = {}; // visibles seulement dans le tableau de bord Stripe
     try {
-      line_items = items.map(item => {
+      line_items = items.map((item, index) => {
         const isConfigurator = item.opts && Object.prototype.hasOwnProperty.call(item.opts, 'finition');
 
         const authoritativePrice = isConfigurator
@@ -70,6 +71,11 @@ module.exports = async (req, res) => {
         const photos = getPhotos(item.imgs);
         const photoUrls = Object.values(photos);
 
+        // Numéro interne (collection uniquement) : en metadata, jamais montré au client
+        const ref = isConfigurator ? null : getCollectionRef(item.name);
+        const metadata = { ...photos, ...(ref ? { Numero: ref } : {}) };
+        if (ref && index < 40) numeros[`Montre ${index + 1}`] = `${ref} : ${item.name}`;
+
         return {
           price_data: {
             currency: 'eur',
@@ -84,7 +90,8 @@ module.exports = async (req, res) => {
                 item.opts?.aiguilles ? `Aiguilles: ${item.opts.aiguilles}` : '',
               ].filter(Boolean).join(' · ') || undefined,
               // Affichées sur la page de paiement, puis relues pour le mail de commande
-              ...(photoUrls.length ? { images: photoUrls, metadata: photos } : {}),
+              ...(photoUrls.length ? { images: photoUrls } : {}),
+              metadata,
             },
             unit_amount: Math.round(authoritativePrice * 100), // centimes
           },
@@ -113,6 +120,7 @@ module.exports = async (req, res) => {
       payment_method_types: ['card'],
       line_items,
       mode: 'payment',
+      payment_intent_data: { metadata: numeros },
       success_url: `${req.headers.origin || 'https://seikomods-louis.fr'}/merci.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.origin || 'https://seikomods-louis.fr'}/panier.html`,
       allow_promotion_codes: true,

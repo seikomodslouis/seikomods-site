@@ -148,6 +148,7 @@
         formData.append('subject', 'Nouvelle commande SeikoMods — ' + data.total);
         formData.append('from_name', 'SeikoMods Checkout');
         formData.append('email', data.email);
+        if (data.numeros) formData.append('Numéros', data.numeros); // pour toi seulement
         formData.append('Commande', data.commande);
         if (data.photos) formData.append('Photos', data.photos);
         formData.append('Client', data.name);
