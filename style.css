@@ -364,8 +364,6 @@ footer{background:var(--black);color:var(--white);padding:64px 0 32px}
   /* ── Grilles ── */
   .grid-3{grid-template-columns:1fr 1fr}
   .grid-4{grid-template-columns:repeat(2,1fr)}
-  /* productsGrid exception : carousel horizontal, pas de grid 2 colonnes */
-  #productsGrid{grid-template-columns:unset}
   .reviews-grid{grid-template-columns:1fr}
 
   /* ── Collection cards : ratio carré plus impactant en 2 cols ── */
@@ -519,49 +517,26 @@ footer{background:var(--black);color:var(--white);padding:64px 0 32px}
   .order-form-section{padding:16px}
 }
 
-/* ── Carousel horizontal produits (page collection) ─────────── */
+/* ── Grille 2 colonnes produits sur mobile (page collection) ── */
 @media(max-width:768px){
-  /* Wrapper : empêche le débordement au niveau de la page */
-  #productsScrollWrapper{
-    overflow:hidden;
-    position:relative;
-  }
   #productsGrid{
-    display:flex !important;
-    flex-direction:row !important;
-    overflow-x:scroll;
-    overflow-y:visible;
-    scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;
-    /* Empêche le scroll de se propager à la page */
-    overscroll-behavior-x:contain;
-    scrollbar-width:none;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
-    padding-bottom:16px;
     background:transparent;
-    touch-action:pan-x;
   }
-  #productsGrid::-webkit-scrollbar{display:none}
-  #productsGrid .product-card{
-    flex:0 0 72vw !important;
-    max-width:300px;
-    min-width:200px;
-    scroll-snap-align:start;
-    background:var(--white);
-    touch-action:pan-x;
-  }
+  #productsGrid .product-card{min-width:0}
 }
 @media(max-width:520px){
-  #productsGrid .product-card{
-    flex:0 0 80vw !important;
-    max-width:280px;
-  }
-}
-@media(max-width:360px){
-  #productsGrid .product-card{
-    flex:0 0 85vw !important;
-    max-width:260px;
-  }
+  /* Cartes compactes : ~165px de large sur un téléphone */
+  #productsGrid{gap:10px}
+  #productsGrid .product-card-body{padding:12px 10px}
+  #productsGrid .product-card-collection{font-size:.58rem;letter-spacing:1.5px}
+  #productsGrid .product-card-body h3{font-size:.86rem;line-height:1.25;overflow-wrap:anywhere}
+  #productsGrid .product-card-body p{font-size:.7rem}
+  #productsGrid .product-card-badge{top:8px;left:8px;font-size:.5rem;letter-spacing:1px;padding:3px 7px}
+  #productsGrid .product-card-actions .btn{padding:12px 4px;font-size:.62rem;letter-spacing:.5px;white-space:nowrap}
+  #productsGrid .product-card-actions .btn svg{display:none}
 }
 
 /* ── Très petits écrans (iPhone SE 1ère gen, vieux Android) ─── */
